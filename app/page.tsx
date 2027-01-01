@@ -1,10 +1,20 @@
-import React from 'react';
-import { Button } from 'antd';
+import { getMovie, getGenre } from '@/service/movieApi';
+import MovieCard from '@/components/MovieCard';
 
-const Home = () => (
-  <div className="App">
-    <Button type="primary">Button</Button>
-  </div>
-);
+export default async function Page() {
+  const [movies, genre] = await Promise.all([getMovie(), getGenre()]);
 
-export default Home;
+  return (
+    <>
+      <main className="bg-white-500">
+        <ul className="grid grid-cols-2 gap-4">
+          {movies.map((movie) => (
+            <li key={movie.id}>
+              <MovieCard movie={movie} genre={genre} />
+            </li>
+          ))}
+        </ul>
+      </main>
+    </>
+  );
+}
